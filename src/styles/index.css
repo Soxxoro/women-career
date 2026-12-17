@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono-num: "Space Grotesk", monospace;
+}
+
+html {
+  font-size: 19px;
+}
+
+:root {
+  --bg-page: #F8FAFD;
+  --bg-surface: #FFFFFF;
+  --bg-soft: #E8F1FA;
+  --text-primary: #202B3C;
+  --text-heading: #263449;
+  --text-body: #39485C;
+  --text-secondary: #536176;
+  --border-subtle: #DCE5F0;
+  --accent-blue: #536FA6;
+}
+
+.dark {
+  --bg-page: #141A24;
+  --bg-surface: #1D2533;
+  --bg-soft: #263142;
+  --text-primary: #F8FAFD;
+  --text-heading: #FFFFFF;
+  --text-body: #E2E8F0;
+  --text-secondary: #CBD5E1;
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --accent-blue: #719BC5;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  color: var(--text-heading);
+  letter-spacing: -0.015em;
+}
+
+/* Page-specific heading font personalities */
+.font-page-landing { font-family: "Playfair Display", Georgia, serif; }
+.font-page-member { font-family: "Poppins", system-ui, sans-serif; }
+.font-page-manager { font-family: "Inter", system-ui, sans-serif; }
+.font-page-partner { font-family: "Montserrat", system-ui, sans-serif; }
+.font-page-communities { font-family: "Nunito", system-ui, sans-serif; }
+.font-page-mentorship { font-family: "Merriweather", Georgia, serif; }
+.font-page-timeline { font-family: "Roboto Slab", Georgia, serif; }
+.font-metrics { font-family: "Space Grotesk", monospace; font-variant-numeric: tabular-nums; }
+
+.wc-card-light {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE5F0;
+  border-radius: 20px;
+  box-shadow: 0 6px 24px -6px rgba(32, 43, 60, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .wc-card-light {
+  background-color: #1D2533;
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35);
+}
+
+.wc-container {
+  width: 94%;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 640px) {
+  .wc-container {
+    width: 92%;
+  }
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: 2px solid #536FA6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

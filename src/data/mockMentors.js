@@ -1,0 +1,57 @@
+export const MOCK_MENTORS = [
+  {
+    id: 'mentor-lakshmi',
+    name: 'Lakshmi Iyer',
+    role: 'VP of Engineering · Chennai',
+    expertise: ['Engineering Leadership', 'Career Returners', 'System Design'],
+    experience: '18 years',
+    menteesCount: 28,
+    avatar: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80',
+    bio: 'Passionate about helping women transition from mid-level roles to senior leadership and guiding returners back into tech.',
+  },
+  {
+    id: 'mentor-sunitha',
+    name: 'Sunitha Rao',
+    role: 'Chief Product Officer · Mumbai',
+    expertise: ['Product Management', 'Product Analytics', 'Executive Presence'],
+    experience: '16 years',
+    menteesCount: 19,
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+    bio: 'Advises returning product managers on portfolio storytelling, stakeholder alignment, and B2B SaaS strategy.',
+  },
+  {
+    id: 'mentor-fatima',
+    name: 'Fatima Begum',
+    role: 'Founder, LoomCraft India · Hyderabad',
+    expertise: ['Entrepreneurship', 'D2C Growth', 'Financial Planning'],
+    experience: '10 years',
+    menteesCount: 14,
+    avatar: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=400&q=80',
+    bio: 'Mentors aspiring women founders on sustainable unit economics and community-led brand building.',
+  },
+];
+
+export const MOCK_MENTORSHIP_CONNECTIONS = [
+  {
+    id: 'mc-1',
+    mentorId: 'mentor-lakshmi',
+    mentorName: 'Lakshmi Iyer',
+    menteeId: 'member-meena',
+    menteeName: 'Meena Deshmukh',
+    status: 'Active',
+    startedAt: '2026-08-10',
+    focus: 'System Design & Tech Lead Readiness',
+    history: ['Introductory Goal Setting (Aug 10)', 'Architecture Review (Sep 14)', 'Mock Leadership Panel (Oct 05)'],
+  },
+  {
+    id: 'mc-2',
+    mentorId: 'mentor-sunitha',
+    mentorName: 'Sunitha Rao',
+    menteeId: 'member-priya',
+    menteeName: 'Priya Sharma',
+    status: 'Active',
+    startedAt: '2026-10-02',
+    focus: 'Product Returnship & Portfolio Refresh',
+    history: ['Resume & Break Narrative Review (Oct 02)', 'Product Case Study Prep (Oct 14)'],
+  },
+];
