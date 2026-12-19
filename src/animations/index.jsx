@@ -95,6 +95,68 @@ export function AnimatedCard({ children, className = '', onClick }) {
   );
 }
 
+// 0E. WORD-BY-WORD TEXT REVEAL
+export function WordReveal({ text = '', className = '', delay = 0 }) {
+  const prefersReduced = useReducedMotion();
+  const words = String(text).split(' ');
+
+  if (prefersReduced) {
+    return <span className={className}>{text}</span>;
+  }
+
+  return (
+    <motion.span
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: { staggerChildren: 0.045, delayChildren: delay },
+        },
+      }}
+      className={`inline-flex flex-wrap gap-x-[0.28em] ${className}`}
+    >
+      {words.map((word, idx) => (
+        <motion.span
+          key={`${word}-${idx}`}
+          variants={{
+            hidden: { opacity: 0, y: 12 },
+            visible: {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+            },
+          }}
+          className="inline-block"
+        >
+          {word}
+        </motion.span>
+      ))}
+    </motion.span>
+  );
+}
+
+// 0F. STAGGERED GRID REVEAL
+export function StaggeredGridReveal({ children, className = '' }) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: { staggerChildren: 0.06 },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 // 1. DARK-MODE WIPE (handled via ThemeContext + overlay clip-path)
 export function DarkModeWipeOverlay({ isWiping, origin, targetTheme }) {
   const prefersReduced = useReducedMotion();
@@ -293,8 +355,8 @@ export function ToastStack({ notifications = [], onDismiss }) {
                 onClick={() => setExpanded(!expanded)}
                 className={`p-3.5 rounded-xl border shadow-lg backdrop-blur-md cursor-pointer transition-colors ${
                   isTop
-                    ? 'bg-white/95 dark:bg-[#251920]/95 border-[#55263D]/20'
-                    : 'bg-[#FAF5EF]/95 dark:bg-[#33202B]/95 border-[#55263D]/10'
+                    ? 'bg-white/95 border-slate-200'
+                    : 'bg-slate-50/95 border-slate-200'
                 }`}
                 style={{
                   position: expanded ? 'relative' : idx === 0 ? 'relative' : 'absolute',
@@ -306,14 +368,14 @@ export function ToastStack({ notifications = [], onDismiss }) {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#A64F6B]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-purple-700">
                       {item.type || 'Update'}
                     </p>
-                    <p className="text-sm font-medium text-[#30252B] dark:text-[#FAF5EF] mt-0.5">
+                    <p className="text-sm font-semibold text-slate-900 mt-0.5">
                       {item.title}
                     </p>
                     {expanded && item.message && (
-                      <p className="text-xs text-[#5C4B53] dark:text-[#D9A6B5] mt-1">
+                      <p className="text-xs text-slate-700 mt-1">
                         {item.message}
                       </p>
                     )}
@@ -324,7 +386,7 @@ export function ToastStack({ notifications = [], onDismiss }) {
                         e.stopPropagation();
                         onDismiss(item.id);
                       }}
-                      className="text-xs text-[#5C4B53] hover:text-[#55263D] px-1.5 py-0.5"
+                      className="text-xs text-slate-500 hover:text-slate-900 px-1.5 py-0.5"
                       aria-label="Dismiss notification"
                     >
                       ×
@@ -373,7 +435,7 @@ export function SwipeActionRow({ children, actions = [] }) {
           if (info.offset.x < -60) setSwiped(true);
           else setSwiped(false);
         }}
-        className="relative z-10 bg-white dark:bg-[#251920]"
+        className="relative z-10 bg-white"
       >
         {children}
       </motion.div>

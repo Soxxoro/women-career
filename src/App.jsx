@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { GlobalBackground } from './components/GlobalBackground';
 import { ToastStack, PageTransition } from './animations';
 import { LandingPage } from './pages/Landing/LandingPage';
 import { LoginPage } from './pages/Auth/LoginPage';
@@ -31,7 +32,8 @@ function AppShell() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col relative">
+      <GlobalBackground />
       <Navbar />
       <main className="flex-1">
         <AnimatePresence mode="wait">

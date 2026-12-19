@@ -56,23 +56,23 @@ export function PartnerPortal() {
         </div>
       </div>
 
-      {/* Programme Funnel — Distinct Pastel Metric Cards */}
+      {/* Programme Funnel — Unified .wc-card Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
         {[
-          { label: 'Invited', val: myInvites.length, bg: 'bg-[#E8F1FA] border-[#C9DCF0]' },
-          { label: 'Registered', val: myApps.length, bg: 'bg-[#F0EAF8] border-[#DCD0EE]' },
-          { label: 'Participated', val: participated, bg: 'bg-[#E6F2EC] border-[#C8E2D4]' },
-          { label: 'Completed', val: completed, bg: 'bg-[#FFF0E6] border-[#F2D6C3]' },
-          { label: 'Placed', val: placed, bg: 'bg-[#F8F1DF] border-[#E8DBB8]' },
+          { label: 'Invited', val: myInvites.length },
+          { label: 'Registered', val: myApps.length },
+          { label: 'Participated', val: participated },
+          { label: 'Completed', val: completed },
+          { label: 'Placed', val: placed },
         ].map((step) => (
           <div
             key={step.label}
-            className={`p-6 rounded-2xl border shadow-sm text-center ${step.bg} dark:bg-[#1D2533] dark:border-slate-700`}
+            className="p-6 wc-card text-center"
           >
-            <div className="text-4xl font-bold text-[#202B3C] dark:text-white">
+            <div className="text-4xl font-bold text-[#30283A]">
               <NumberOdometer value={step.val} />
             </div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-[#39485C] dark:text-slate-300 mt-1.5">
+            <p className="text-sm font-semibold uppercase tracking-wide text-[#62596B] mt-1.5">
               {step.label}
             </p>
           </div>
@@ -89,13 +89,13 @@ export function PartnerPortal() {
       )}
 
       {/* Shortlisted & Completed Talent */}
-      <section className="p-7 rounded-3xl bg-white dark:bg-[#1D2533] border border-[#DCE5F0] space-y-5 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#E8F1FA]/70 dark:bg-[#263142]">
+      <section className="p-7 wc-card space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200">
           <div>
-            <h2 className="font-page-partner text-2xl sm:text-3xl font-bold text-[#263449] dark:text-white">
+            <h2 className="font-page-partner text-2xl sm:text-3xl font-bold text-slate-900">
               Permitted Talent & Hiring Pipeline
             </h2>
-            <p className="text-sm text-[#39485C] dark:text-slate-300 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Only consented, shortlisted/completed candidates in your programmes are visible.
             </p>
           </div>
@@ -104,12 +104,12 @@ export function PartnerPortal() {
             value={roleTitle}
             onChange={(e) => setRoleTitle(e.target.value)}
             placeholder="Role Title for Hire"
-            className="px-4 py-2.5 rounded-xl border border-[#DCE5F0] bg-white dark:bg-[#141A24] text-[15px] text-[#202B3C] dark:text-white"
+            className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[15px] text-slate-900 font-medium"
           />
         </div>
 
         {myApps.length === 0 ? (
-          <p className="text-sm text-[#5C4B53] dark:text-[#D9A6B5]">
+          <p className="text-sm text-slate-600">
             No candidates in your programme funnel yet.
           </p>
         ) : (
@@ -120,16 +120,16 @@ export function PartnerPortal() {
               return (
                 <div
                   key={app.id}
-                  className="p-5 rounded-2xl bg-[#FAF5EF] dark:bg-[#1A1116] border border-[#55263D]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                  className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
-                    <span className="text-xs font-semibold text-[#A64F6B]">{prog?.name}</span>
-                    <h4 className="font-editorial text-xl font-bold">{member?.name}</h4>
-                    <p className="text-xs text-[#5C4B53] dark:text-[#D9A6B5]">
-                      {member?.careerStage} · {maskEmail(member?.email)} · Stage: <strong>{app.stage}</strong>
+                    <span className="text-xs font-semibold text-purple-700">{prog?.name}</span>
+                    <h4 className="font-page-partner text-xl font-bold text-slate-900">{member?.name}</h4>
+                    <p className="text-xs text-slate-600">
+                      {member?.careerStage} · {maskEmail(member?.email)} · Stage: <strong className="text-slate-900">{app.stage}</strong>
                     </p>
                     {app.outcomeCheckIn && (
-                      <p className="text-xs text-[#55263D] dark:text-[#C69B68] pt-1">
+                      <p className="text-xs text-purple-700 pt-1">
                         3-Month Check-In: “{app.outcomeCheckIn.response}”
                       </p>
                     )}

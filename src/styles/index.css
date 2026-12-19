@@ -10,27 +10,15 @@ html {
 }
 
 :root {
-  --bg-page: #F8FAFD;
-  --bg-surface: #FFFFFF;
-  --bg-soft: #E8F1FA;
-  --text-primary: #202B3C;
-  --text-heading: #263449;
-  --text-body: #39485C;
-  --text-secondary: #536176;
-  --border-subtle: #DCE5F0;
-  --accent-blue: #536FA6;
-}
-
-.dark {
-  --bg-page: #141A24;
-  --bg-surface: #1D2533;
-  --bg-soft: #263142;
-  --text-primary: #F8FAFD;
-  --text-heading: #FFFFFF;
-  --text-body: #E2E8F0;
-  --text-secondary: #CBD5E1;
-  --border-subtle: rgba(148, 163, 184, 0.22);
-  --accent-blue: #719BC5;
+  --bg-page: #F7F4FB;
+  --bg-card: rgba(255, 255, 255, 0.84);
+  --border-card: rgba(160, 135, 185, 0.24);
+  --text-heading: #111827;
+  --text-card-title: #1E293B;
+  --text-body: #374151;
+  --text-meta: #4B5563;
+  --accent: #987BB5;
+  --accent-text: #87689F;
 }
 
 body {
@@ -38,14 +26,13 @@ body {
   font-size: 16px;
   line-height: 1.65;
   font-weight: 400;
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  background-color: #F7F4FB;
+  color: #30283A;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
-  color: var(--text-heading);
+  color: #30283A;
   letter-spacing: -0.015em;
 }
 
@@ -59,17 +46,23 @@ h1, h2, h3, h4 {
 .font-page-timeline { font-family: "Roboto Slab", Georgia, serif; }
 .font-metrics { font-family: "Space Grotesk", monospace; font-variant-numeric: tabular-nums; }
 
+/* ONE Unified Card Surface Across Entire Website */
+.wc-card,
 .wc-card-light {
-  background-color: #FFFFFF;
-  border: 1px solid #DCE5F0;
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(160, 135, 185, 0.24);
   border-radius: 20px;
-  box-shadow: 0 6px 24px -6px rgba(32, 43, 60, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 28px -8px rgba(130, 105, 160, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #30283A;
 }
 
-.dark .wc-card-light {
-  background-color: #1D2533;
-  border-color: rgba(148, 163, 184, 0.22);
-  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35);
+/* Visible Lavender Grid */
+.wc-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(130, 105, 160, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 105, 160, 0.13) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .wc-container {
@@ -86,7 +79,7 @@ h1, h2, h3, h4 {
 }
 
 input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
-  outline: 2px solid #536FA6;
+  outline: 2px solid #987BB5;
   outline-offset: 2px;
 }
 

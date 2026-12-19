@@ -63,55 +63,55 @@ export function MemberPortal() {
   return (
     <div className="wc-container py-10 space-y-10">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-8 rounded-3xl bg-white dark:bg-[#251920] border border-[#55263D]/15 shadow-sm">
+      <ScrollReveal className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-8 wc-card">
         <div className="flex items-center gap-5">
           {!simpleMode && (
             <img
               src={member.avatar}
               alt={member.name}
-              className="w-20 h-20 rounded-full object-cover border-2 border-[#C69B68]"
+              className="w-20 h-20 rounded-full object-cover border-2 border-[#987BB5]"
             />
           )}
           <div>
-            <span className="px-3 py-1 rounded-full bg-[#F3DDE2] dark:bg-[#33202B] text-[#55263D] dark:text-[#D9A6B5] text-xs font-semibold uppercase tracking-wider">
+            <span className="px-3 py-1 rounded-full bg-[#EEE7F7] border border-[rgba(160,135,185,0.24)] text-[#30283A] text-xs font-semibold uppercase tracking-wider">
               {member.careerStage}
             </span>
-            <h1 className="font-page-member text-3xl sm:text-4xl font-bold mt-2 text-[#202B3C] dark:text-white">
+            <h1 className="font-page-member text-3xl sm:text-4xl font-bold mt-2 text-[#30283A]">
               Welcome back, <TextDecode text={member.name} />
             </h1>
-            <p className="text-sm text-[#5C4B53] dark:text-[#D9A6B5] flex items-center gap-2 mt-1">
-              <MapPin className="w-4 h-4 text-[#A64F6B]" /> {member.location} · {member.education}
+            <p className="text-sm text-[#62596B] flex items-center gap-2 mt-1">
+              <MapPin className="w-4 h-4 text-[#87689F]" /> {member.location} · {member.education}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <div className="px-5 py-3 rounded-2xl bg-[#FAF5EF] dark:bg-[#1A1116] border border-[#55263D]/10 text-center">
-            <div className="text-2xl font-bold text-[#55263D] dark:text-[#C69B68]">
+          <div className="px-5 py-3 wc-card text-center">
+            <div className="text-2xl font-bold text-[#30283A]">
               <NumberOdometer value={member.profileCompletion} />%
             </div>
-            <p className="text-[11px] uppercase tracking-wider text-[#5C4B53]">Profile</p>
+            <p className="text-[11px] uppercase tracking-wider text-[#62596B]">Profile</p>
           </div>
-          <div className="px-5 py-3 rounded-2xl bg-[#FAF5EF] dark:bg-[#1A1116] border border-[#55263D]/10 text-center">
-            <div className="text-2xl font-bold text-[#55263D] dark:text-[#C69B68]">
+          <div className="px-5 py-3 wc-card text-center">
+            <div className="text-2xl font-bold text-[#30283A]">
               <NumberOdometer value={member.communities.length} />
             </div>
-            <p className="text-[11px] uppercase tracking-wider text-[#5C4B53]">Communities</p>
+            <p className="text-[11px] uppercase tracking-wider text-[#62596B]">Communities</p>
           </div>
           <button
             onClick={() => setSimpleMode(!simpleMode)}
-            className="px-4 py-2.5 rounded-xl border border-[#55263D]/20 text-xs font-semibold hover:bg-[#F3DDE2] transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-white border border-[rgba(160,135,185,0.3)] text-[#30283A] text-xs font-semibold hover:bg-[#EEE7F7] transition-colors"
             title="Low-bandwidth & accessible mode"
           >
             {simpleMode ? 'Standard View' : 'Low-Bandwidth Mode'}
           </button>
         </div>
-      </div>
+      </ScrollReveal>
 
-      {/* Invitations Banner (Priya Step 4-6) - Light Rose Editorial */}
+      {/* Invitations Banner (Priya Step 4-6) - Clean Light Card */}
       {memberInvites.length > 0 && (
-        <div className="p-7 rounded-3xl bg-[#FDF3F6] dark:bg-[#33202B] border border-[#F0E2E7] dark:border-[#D9A6B5]/25 space-y-4 shadow-sm">
-          <div className="flex items-center gap-2 text-[#8E536C] dark:text-[#E5BD83] text-sm font-semibold uppercase tracking-widest">
+        <div className="p-7 rounded-3xl bg-white border border-slate-200 space-y-4 shadow-sm">
+          <div className="flex items-center gap-2 text-purple-700 text-sm font-semibold uppercase tracking-widest">
             <Sparkles className="w-4 h-4" /> Personalised Programme Invitation
           </div>
           {memberInvites.map((inv) => {
@@ -123,16 +123,16 @@ export function MemberPortal() {
                 className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2"
               >
                 <div>
-                  <h3 className="font-editorial text-3xl font-bold text-[#55263D] dark:text-white">
+                  <h3 className="text-2xl md:text-3xl font-bold leading-snug text-slate-900">
                     {prog.name}
                   </h3>
-                  <p className="text-[15px] text-[#51434B] dark:text-[#E8D7DD] mt-1">
+                  <p className="text-[15px] text-slate-600 mt-1">
                     Your existing profile ({member.phone}) is recognised. No duplicate forms—only confirm to apply.
                   </p>
                 </div>
                 <button
                   onClick={() => handleApply(prog.id)}
-                  className="px-7 py-3.5 rounded-full bg-[#55263D] text-white font-semibold text-[15px] hover:bg-[#8E536C] transition-colors shrink-0 shadow-sm"
+                  className="px-7 py-3.5 rounded-full bg-purple-700 text-white font-semibold text-[15px] hover:bg-purple-800 transition-colors shrink-0 shadow-sm"
                 >
                   Confirm & Apply with Existing Identity
                 </button>
@@ -158,10 +158,10 @@ export function MemberPortal() {
         {/* Left 7 cols: Active Programmes + Rule-Based Recommendations */}
         <div className="lg:col-span-7 space-y-8">
           {/* Active Programmes & 3-Month Check-In */}
-          <section className="p-7 rounded-3xl bg-white dark:bg-[#251920] border border-[#55263D]/15 space-y-5">
-            <h2 className="font-editorial text-2xl font-bold">My Active Programmes</h2>
+          <section className="p-7 wc-card space-y-5">
+            <h2 className="font-page-member text-2xl font-bold text-[#342B3D]">My Active Programmes</h2>
             {memberApps.length === 0 ? (
-              <p className="text-sm text-[#5C4B53] dark:text-[#D9A6B5]">
+              <p className="text-sm text-[#655B6E]">
                 No active programme applications yet. Explore rule-based recommendations below.
               </p>
             ) : (
@@ -171,16 +171,16 @@ export function MemberPortal() {
                   return (
                     <div
                       key={app.id}
-                      className="p-5 rounded-2xl bg-[#FAF5EF] dark:bg-[#1A1116] border border-[#55263D]/10 space-y-3"
+                      className="p-5 rounded-2xl bg-[#FCFAFF] border border-[#DFD3EC] space-y-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <h3 className="font-editorial text-xl font-bold">{prog?.name}</h3>
-                          <p className="text-xs text-[#5C4B53] dark:text-[#D9A6B5]">
+                          <h3 className="font-page-member text-xl font-bold text-[#342B3D]">{prog?.name}</h3>
+                          <p className="text-xs text-[#655B6E]">
                             Partner: {prog?.partnerName} · Applied {app.appliedAt}
                           </p>
                         </div>
-                        <span className="px-3 py-1 rounded-full bg-[#55263D] text-white text-xs font-semibold">
+                        <span className="px-3 py-1 rounded-full bg-[#9677B4] text-white text-xs font-semibold">
                           Stage: {app.stage}
                         </span>
                       </div>
@@ -229,45 +229,45 @@ export function MemberPortal() {
           </section>
 
           {/* Rule-Based Opportunity Recommendations */}
-          <section className="p-7 rounded-3xl bg-white dark:bg-[#251920] border border-[#55263D]/15 space-y-5">
+          <section className="p-7 wc-card space-y-5">
             <div>
-              <h2 className="font-editorial text-2xl font-bold">Recommended Opportunities</h2>
-              <p className="text-xs text-[#5C4B53] dark:text-[#D9A6B5] mt-1">
+              <h2 className="font-page-member text-2xl font-bold text-[#342B3D]">Recommended Opportunities</h2>
+              <p className="text-xs text-[#655B6E] mt-1">
                 Transparent, rule-based matching using your skills, career stage, and break history (No AI).
               </p>
             </div>
             <div className="space-y-4">
-              {recommendations.map(({ programme, reasons, matchingSkills }) => {
+              {recommendations.map(({ programme, reasons }) => {
                 const alreadyApplied = memberApps.some((a) => a.programmeId === programme.id);
                 return (
                   <div
                     key={programme.id}
-                    className="p-5 rounded-2xl bg-[#FAF5EF] dark:bg-[#1A1116] border border-[#55263D]/10 space-y-3"
+                    className="p-5 rounded-2xl bg-[#FCFAFF] border border-[#DFD3EC] space-y-3"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <span className="text-xs font-semibold text-[#A64F6B]">
+                        <span className="text-xs font-semibold text-[#9677B4]">
                           {programme.partnerName} · Deadline {programme.deadline}
                         </span>
-                        <h3 className="font-editorial text-xl font-bold mt-0.5">{programme.name}</h3>
+                        <h3 className="font-page-member text-xl font-bold mt-0.5 text-[#342B3D]">{programme.name}</h3>
                       </div>
                       <button
                         disabled={alreadyApplied}
                         onClick={() => handleApply(programme.id)}
                         className={`px-4 py-2 rounded-full text-xs font-semibold shrink-0 ${
                           alreadyApplied
-                            ? 'bg-[#D9A6B5]/40 text-[#5C4B53] cursor-not-allowed'
-                            : 'bg-[#55263D] text-white hover:bg-[#A64F6B]'
+                            ? 'bg-[#F0EAF8] text-[#82768B] cursor-not-allowed'
+                            : 'bg-[#9677B4] text-white hover:bg-[#7f609d]'
                         }`}
                       >
                         {alreadyApplied ? 'Applied' : 'Apply Now'}
                       </button>
                     </div>
-                    <div className="p-3 rounded-xl bg-white dark:bg-[#251920] border border-[#55263D]/10 text-xs space-y-1">
-                      <p className="font-semibold flex items-center gap-1.5 text-[#55263D] dark:text-[#C69B68]">
-                        <HelpCircle className="w-3.5 h-3.5" /> Why am I seeing this?
+                    <div className="p-3 rounded-xl bg-white border border-[#DFD3EC] text-xs space-y-1">
+                      <p className="font-semibold flex items-center gap-1.5 text-[#342B3D]">
+                        <HelpCircle className="w-3.5 h-3.5 text-[#9677B4]" /> Why am I seeing this?
                       </p>
-                      <ul className="list-disc list-inside text-[#5C4B53] dark:text-[#D9A6B5]">
+                      <ul className="list-disc list-inside text-[#655B6E]">
                         {reasons.map((r, i) => (
                           <li key={i}>{r}</li>
                         ))}
@@ -283,46 +283,46 @@ export function MemberPortal() {
         {/* Right 5 cols: Timeline, Certificates, Consent */}
         <div className="lg:col-span-5 space-y-8">
           {/* Lifelong Journey Timeline */}
-          <section className="p-7 rounded-3xl bg-white dark:bg-[#1D2533] border border-[#DCE5F0] space-y-5 shadow-sm">
-            <h2 className="font-page-timeline text-2xl font-bold text-[#263449] dark:text-white">
+          <section className="p-7 wc-card space-y-5">
+            <h2 className="font-page-timeline text-2xl font-bold text-[#342B3D]">
               Lifelong Career Timeline
             </h2>
-            <div className="space-y-4 border-l-2 border-[#C69B68]/50 pl-5">
+            <div className="space-y-4 border-l-2 border-[#B69ACF] pl-5">
               {member.timeline.map((item) => (
                 <div key={item.id} className="relative">
-                  <span className="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-[#55263D] border-2 border-[#C69B68]" />
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A64F6B]">
+                  <span className="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-[#9677B4] border-2 border-white shadow-sm" />
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9677B4]">
                     {item.date} · {item.category}
                   </span>
-                  <h4 className="font-editorial text-lg font-bold">{item.title}</h4>
-                  <p className="text-xs text-[#5C4B53] dark:text-[#D9A6B5] mt-0.5">{item.description}</p>
+                  <h4 className="font-page-timeline text-lg font-bold text-[#342B3D]">{item.title}</h4>
+                  <p className="text-xs text-[#655B6E] mt-0.5">{item.description}</p>
                 </div>
               ))}
             </div>
           </section>
 
           {/* Certificates */}
-          <section className="p-7 rounded-3xl bg-white dark:bg-[#251920] border border-[#55263D]/15 space-y-4">
-            <h2 className="font-editorial text-2xl font-bold flex items-center gap-2">
-              <Award className="w-5 h-5 text-[#C69B68]" /> Certificates & Documents
+          <section className="p-7 wc-card space-y-4">
+            <h2 className="font-page-member text-2xl font-bold flex items-center gap-2 text-[#342B3D]">
+              <Award className="w-5 h-5 text-[#9677B4]" /> Certificates & Documents
             </h2>
             {memberCerts.length === 0 ? (
-              <p className="text-xs text-[#5C4B53] dark:text-[#D9A6B5]">
+              <p className="text-xs text-[#655B6E]">
                 Completed programme certificates will appear here.
               </p>
             ) : (
               memberCerts.map((cert) => (
                 <div
                   key={cert.id}
-                  className="p-4 rounded-2xl bg-[#FAF5EF] dark:bg-[#1A1116] border border-[#C69B68]/30 flex items-center justify-between gap-3"
+                  className="p-4 rounded-2xl bg-[#FCFAFF] border border-[#DFD3EC] flex items-center justify-between gap-3"
                 >
                   <div>
-                    <p className="font-semibold text-sm">{cert.programmeName}</p>
-                    <p className="text-xs text-[#5C4B53]">Issued {cert.issuedAt}</p>
+                    <p className="font-semibold text-sm text-[#342B3D]">{cert.programmeName}</p>
+                    <p className="text-xs text-[#82768B]">Issued {cert.issuedAt}</p>
                   </div>
                   <button
                     onClick={() => downloadCertificate(cert, member.name)}
-                    className="px-3.5 py-2 rounded-xl bg-[#55263D] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-[#9677B4] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#7f609d]"
                   >
                     <Download className="w-3.5 h-3.5" /> Download
                   </button>
@@ -332,9 +332,9 @@ export function MemberPortal() {
           </section>
 
           {/* Consent Preferences */}
-          <section className="p-7 rounded-3xl bg-white dark:bg-[#251920] border border-[#55263D]/15 space-y-3">
-            <h2 className="font-editorial text-xl font-bold flex items-center gap-2">
-              <Shield className="w-4 h-4 text-[#A64F6B]" /> Privacy & Consent
+          <section className="p-7 wc-card space-y-3">
+            <h2 className="font-page-member text-xl font-bold flex items-center gap-2 text-[#342B3D]">
+              <Shield className="w-4 h-4 text-[#9677B4]" /> Privacy & Consent
             </h2>
             <label className="flex items-center justify-between text-xs py-1.5">
               <span>Receive Programme Invitations</span>
